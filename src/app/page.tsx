@@ -1,65 +1,82 @@
-import Image from "next/image";
 
-export default function Home() {
+
+import type { Metadata } from 'next';
+import Hero from '@/components/home/Hero';
+import FeaturedCabins from '@/components/home/FeaturedCabins';
+import WhyChooseUs from '@/components/home/WhyChooseUs';
+import Testimonials from '@/components/home/Testimonials';
+import Link from 'next/link';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { InstagramIcon } from '@/components/ui/InstagramIcon';
+import InstagramFeed from '@/components/home/InstagramFeed';
+
+export const metadata: Metadata = {
+  title: '055 Luxurious Homes — South Africa\'s Premier Luxury Cabin Rentals',
+  description:
+    'Discover handpicked luxury cabin retreats across South Africa. From the Limpopo Lowveld to the Western Cape coast — wake up to the heart of Africa.',
+};
+
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <Hero />
+      <FeaturedCabins />
+      <WhyChooseUs />
+      <Testimonials />
+
+      {/* Instagram CTA Section */}
+      <section className="py-24 bg-white dark:bg-stone-900">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-12">
+            <h2 className="font-serif text-4xl md:text-5xl text-stone-900 dark:text-white mb-4">
+              Follow Our <span className="text-amber-300">Journey</span>
+            </h2>
+            <p className="text-stone-500 dark:text-stone-400 text-base max-w-xl mx-auto">
+              Get daily doses of bush beauty, cabin inspiration, and
+              behind-the-scenes moments from South Africa&apos;s most
+              extraordinary retreats.
+            </p>
+          </div>
+
+          {/* Photo Grid */}
+
+            <InstagramFeed />
+        </div>
+      </section>
+
+      {/* Final CTA Banner */}
+      <section
+        className="relative py-32 overflow-hidden"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1920&q=80')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed",
+        }}
+      >
+        <div className="absolute inset-0 bg-stone-50 dark:bg-stone-950/75" />
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+          <p className="text-amber-400 text-xs tracking-[0.4em] uppercase mb-4">
+            Your Next Chapter Awaits
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <h2 className="font-serif text-5xl md:text-6xl text-stone-900 dark:text-white mb-6">
+            Ready to Escape?
+          </h2>
+          <p className="text-stone-600 dark:text-stone-300 text-lg mb-10">
+            Twenty extraordinary cabins. Six South African provinces. One simple
+            WhatsApp message to book your next unforgettable adventure.
+          </p>
+          <Link
+            href="/cabins"
+            className="inline-flex items-center gap-2 px-10 py-5 bg-amber-500 hover:bg-amber-400 text-stone-950 text-sm font-bold tracking-widest uppercase rounded-sm transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/30 hover:-translate-y-1"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            Browse All Cabins
+            <ArrowUpRight size={18} />
+          </Link>
         </div>
-      </main>
-    </div>
+      </section>
+    </>
   );
 }
